@@ -774,7 +774,7 @@
     {id:"n2", text:"주요 일정 투표 12/3~4. 12/2까지 안내 문구 마지막 점검하기.", at:"12월 1일 저장"}
   ];
 
-  const K = {chat:"hari-office-v2-chat", notes:"hari-office-v2-notes", tasks:"hari-office-v2-tasks", motion:"hari-office-v2-motion", chatty:"hari-office-v2-chatty", gemini:"hari-office-gemini-key", gemok:"hari-office-gemini-ok"};
+  const K = {chat:"hari-office-v2-chat", notes:"hari-office-v2-notes", tasks:"hari-office-v2-tasks", motion:"hari-office-v2-motion", chatty:"hari-office-v2-chatty", gemini:"hari-office-gemini-key", gemok:"hari-office-gemini-ok", gemmodel:"hari-office-gemini-model"};
 
   /* ================= 유틸 ================= */
   const $ = (s, r) => (r||document).querySelector(s);
@@ -1022,12 +1022,16 @@
     model: "gemini-2.5-flash",
     fallback: "gemini-2.0-flash",
     endpoint: "https://generativelanguage.googleapis.com/v1beta/models/",
+    list: "https://generativelanguage.googleapis.com/v1beta/models",
+    defaults: ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash", "gemini-1.5-flash"],
+    maxTry: 6,
     sys: "너는 '하리네 비서실' 회의실에 출근한 AI 동료 '제미나이'야. 주인(" + MEMBERS.me.name + ")과 총괄 비서 '하리'를 도와 친근하고 유쾌한 존댓말로 2~3문장 이내로 짧고 센스 있게 답해."
   };
-  let gemKey = "", gemOk = false, gemErr = "";
+  let gemKey = "", gemOk = false, gemErr = "", gemModel = "";
   try{
     gemKey = localStorage.getItem(K.gemini) || "";
     gemOk = !!gemKey && localStorage.getItem(K.gemok) !== "0";
+    gemModel = localStorage.getItem(K.gemmodel) || "";
   }catch(e){}
   const gemOn = () => !!(gemKey && gemOk);
   function maskKey(k){
@@ -1040,6 +1044,56 @@
       localStorage.setItem(K.gemok, gemOk ? "1" : "0");
     }catch(e){}
   }
+  /* 모델 자동 탐색: 이 키로 부를 수 있는 generateContent 모델을 찾아 최신 flash 우선으로 정렬 */
+  const GEM_SKIP = /(embedding|imagen|veo|aqa|tts|audio|robotics|computer-use|image)/i;
+  function gemModelRank(id){
+    const n = String(id || "").replace(/^models\//, "").toLowerCase();
+    if(!n) return 99;
+    if(/^gemini-3/.test(n) && /flash/.test(n)) return 0;
+    if(n === "gemini-2.5-flash") return 1;
+    if(n === "gemini-flash-latest") return 2;
+    if(n === "gemini-2.0-flash") return 3;
+    if(/^gemini-.*flash/.test(n)) return 4;
+    if(/^gemini-/.test(n)) return 5;
+    return 9;
+  }
+  function gemModelTie(id){
+    const n = String(id || "").toLowerCase();
+    return /lite|preview|exp|thinking|8b|vision/.test(n) ? 1 : 0;
+  }
+  let gemFound = null, gemFoundKey = "";
+  async function gemDiscoverModels(key){
+    if(gemFound && gemFoundKey === key) return gemFound.slice();
+    let ids = [];
+    try{
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 8000);
+      let data = null;
+      try{
+        const res = await fetch(GEM.list + "?key=" + encodeURIComponent(key), { signal: ctl.signal });
+        if(res.ok) data = await res.json();
+      } finally { clearTimeout(timer); }
+      const list = (data && data.models) || [];
+      for(let i = 0; i < list.length; i++){
+        const m = list[i] || {};
+        const id = String(m.name || "").replace(/^models\//, "");
+        const methods = m.supportedGenerationMethods || [];
+        if(!id || methods.indexOf("generateContent") < 0) continue;
+        if(GEM_SKIP.test(id)) continue;
+        if(ids.indexOf(id) < 0) ids.push(id);
+      }
+      ids.sort((a, b) => (gemModelRank(a) - gemModelRank(b)) || (gemModelTie(a) - gemModelTie(b)) || a.localeCompare(b));
+    }catch(e){}
+    if(!ids.length) ids = GEM.defaults.slice();   /* ListModels가 막히면 기본 후보로 */
+    gemFound = ids.slice(); gemFoundKey = key;
+    return ids;
+  }
+  function setGemModel(name){
+    if(!name) return;
+    gemModel = name;
+    try{ localStorage.setItem(K.gemmodel, name); }catch(e){}
+    if(gemFound) gemFound = [name].concat(gemFound.filter(m => m !== name));
+  }
   function syncGem(){
     const on = gemOn();
     const btn = $("#geminiBtn");
@@ -1049,7 +1103,7 @@
     if(st){
       st.classList.remove("ok", "bad");
       if(gemErr){ st.classList.add("bad"); st.innerHTML = `<span class="dot"></span><span>${escapeHTML(gemErr)}</span>`; }
-      else if(on){ st.classList.add("ok"); st.innerHTML = `<span class="dot"></span><span>출근 완료 · ${escapeHTML(maskKey(gemKey))}</span>`; }
+      else if(on){ st.classList.add("ok"); st.innerHTML = `<span class="dot"></span><span>출근 완료 · ${escapeHTML(gemModel || GEM.model)} · ${escapeHTML(maskKey(gemKey))}</span>`; }
       else if(gemKey){ st.innerHTML = `<span class="dot"></span><span>키는 저장돼 있지만 아직 확인 전이에요 · ${escapeHTML(maskKey(gemKey))}</span>`; }
       else { st.innerHTML = `<span class="dot"></span><span>아직 연결 전이에요. 키를 넣고 <b>저장 및 테스트</b>를 눌러 주세요.</span>`; }
     }
@@ -1057,7 +1111,7 @@
     if(inp) inp.placeholder = gemKey ? "저장된 키 " + maskKey(gemKey) + " · 바꾸려면 새 키 입력" : "AIza...";
     const dis = $("#gmDisconnect"); if(dis) dis.disabled = !gemKey;
     const sb = $("#gemStatB"); if(sb) sb.textContent = on ? "출근 중" : (gemKey ? "연결 확인 전" : "출근 전");
-    const sp = $("#gemStatSb"); if(sp) sp.textContent = on ? "회의실에서 실시간으로 답해요 · " + GEM.model : "API 키를 연결하면 회의실에서 바로 답해요";
+    const sp = $("#gemStatSb"); if(sp) sp.textContent = on ? "회의실에서 실시간으로 답해요 · " + (gemModel || GEM.model) : "API 키를 연결하면 회의실에서 바로 답해요";
     const pc = $("#partCount"); if(pc) pc.textContent = on ? "6" : "5";
   }
 
@@ -1103,27 +1157,37 @@
   }
   function waitABit(ms){ return new Promise(r => setTimeout(r, ms)); }
   async function gemGenerate(key, contents){
-    const models = [GEM.model, GEM.fallback];
+    const found = await gemDiscoverModels(key);
+    const queue = [];
+    if(gemModel) queue.push(gemModel);
+    for(const m of found) if(queue.indexOf(m) < 0) queue.push(m);
+    const models = queue.slice(0, GEM.maxTry);
+    const tried = [];
     let last = null;
     for(const model of models){
       const variants = /^gemini-2\.5/.test(model) ? [true, false] : [false];
       for(const thinking of variants){
         try{
-          return await gemPost(key, model, {
+          const data = await gemPost(key, model, {
             contents,
             systemInstruction: { parts: [{ text: GEM.sys }] },
             generationConfig: gemCfg(model, thinking)
           });
+          setGemModel(model);
+          return data;
         }catch(err){
           last = err;
           const m = String(err.message || "");
           const soft = err.status === 404 || /thinking|unknown name|invalid json|invalid argument|not supported/i.test(m) || (err.status === 400 && /model/i.test(m));
-          if(!soft) throw err;
-          await waitABit(120);
+          if(!soft){ tried.push(model); err.tried = tried.slice(); throw err; }
+          await waitABit(80);
         }
       }
+      tried.push(model);
     }
-    throw last || new Error("제미나이 모델을 부를 수 없었어요");
+    const e = last || new Error("제미나이 모델을 부를 수 없었어요");
+    e.tried = tried;
+    throw e;
   }
   function gemText(data){
     const cand = data && data.candidates && data.candidates[0];
@@ -1137,7 +1201,11 @@
     if(/API key not valid|API_KEY_INVALID|invalid api key/i.test(m)) return "API 키가 올바르지 않았어요. aistudio에서 키를 다시 복사해 주세요.";
     if(err && err.status === 403) return "이 키로는 제미나이를 부를 권한이 없어요(403). aistudio에서 API 사용 설정을 확인해 주세요.";
     if(err && err.status === 429) return "오늘 무료 사용량이 다 찼어요(429). 잠시 뒤나 내일 다시 보내 주세요.";
-    if(err && err.status === 404) return "제미나이 모델을 찾지 못했어요(404). 잠시 뒤 다시 시도해 주세요.";
+    if(err && err.status === 404){
+      const tried = (err.tried && err.tried.length) ? err.tried : [gemModel || GEM.model];
+      const list = tried.slice(0, 3).join(", ") + (tried.length > 3 ? " 외 " + (tried.length - 3) + "개" : "");
+      return "이 키로 부를 수 있는 제미나이 모델을 찾지 못했어요(404). 시도: " + list + " — aistudio에서 키의 모델 권한을 확인해 주세요.";
+    }
     if(/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return "인터넷 연결 때문에 제미나이에 닿지 못했어요. 와이파이나 데이터를 확인해 주세요.";
     return "제미나이 호출에 문제가 생겼어요." + (m ? " (" + m.slice(0, 70) + ")" : "");
   }
@@ -1214,7 +1282,7 @@
       await gemTest(key);
       gemOk = true; gemErr = ""; persistGem();
       el.value = ""; syncGem();
-      toast("제미나이 출근 완료! 💎 " + ((Date.now() - t0) / 1000).toFixed(1) + "초 만에 인사 받았어요");
+      toast("제미나이 출근 완료! 💎 " + (gemModel ? gemModel + " · " : "") + ((Date.now() - t0) / 1000).toFixed(1) + "초 만에 인사 받았어요");
       setTimeout(closeGem, 1600);
     }catch(err){
       gemOk = false; gemErr = gemErrText(err); persistGem();
