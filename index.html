@@ -1152,7 +1152,7 @@
   }
   function gemCfg(model, thinking){
     const cfg = { temperature: 0.9, maxOutputTokens: 1024 };
-    if(thinking && /^gemini-2\.5/.test(model)) cfg.thinkingConfig = { thinkingBudget: 0 };
+    if(thinking && /^gemini-(2\.5|3)/.test(model)) cfg.thinkingConfig = { thinkingBudget: 0 };
     return cfg;
   }
   function waitABit(ms){ return new Promise(r => setTimeout(r, ms)); }
@@ -1165,7 +1165,7 @@
     const tried = [];
     let last = null;
     for(const model of models){
-      const variants = /^gemini-2\.5/.test(model) ? [true, false] : [false];
+      const variants = /^gemini-(2\.5|3)/.test(model) ? [true, false] : [false];
       for(const thinking of variants){
         try{
           const data = await gemPost(key, model, {
@@ -1173,6 +1173,7 @@
             systemInstruction: { parts: [{ text: GEM.sys }] },
             generationConfig: gemCfg(model, thinking)
           });
+          if(!gemText(data)){ last = new Error("답이 비어 있어요"); continue; }
           setGemModel(model);
           return data;
         }catch(err){
