@@ -309,6 +309,76 @@
   .note .del:active{background:#F2E6D6}
   .empty{text-align:center;font-size:11px;color:#B6A594;padding:22px 0;font-weight:600}
 
+  /* ---------- 제미나이(AI 동료) ---------- */
+  .chip.gem-on{background:linear-gradient(160deg,#F2EEFF,#E8E1FF);box-shadow:inset 0 0 0 1px #DED3FA;color:#5A48A6}
+  .av.gem-av{background:linear-gradient(160deg,#F6F2FF,#E7DFFF);box-shadow:0 4px 10px -8px rgba(70,50,120,.7), inset 0 0 0 1px #DED4F8}
+  .msg.gem .bub{background:linear-gradient(160deg,#FCFBFF,#F5F2FF);box-shadow:0 6px 16px -14px rgba(90,60,40,.55), inset 0 0 0 1px #E9E3FB}
+  .nm .badge{font-size:8px;font-weight:900;color:#6C5CC4;background:#F1EDFF;border-radius:99px;padding:1.5px 5px;letter-spacing:-.1px}
+  .nm .badge.warn{color:#B07C35;background:#FFF3DF}
+
+  .gm-bg{
+    position:fixed;inset:0;background:rgba(48,33,22,.42);backdrop-filter:blur(2.5px);z-index:64;
+    opacity:0;pointer-events:none;transition:opacity .24s ease;
+  }
+  .gm-bg.on{opacity:1;pointer-events:auto}
+  .gm{
+    position:fixed;left:50%;bottom:0;width:100%;max-width:480px;z-index:65;
+    transform:translate(-50%,102%);transition:transform .3s cubic-bezier(.22,.85,.3,1);
+    background:#FBF7F1;border-radius:28px 28px 0 0;
+    padding:7px 18px calc(20px + env(safe-area-inset-bottom));
+    max-height:88dvh;overflow-y:auto;scrollbar-width:none;
+    box-shadow:0 -20px 50px -24px rgba(60,38,20,.5);
+  }
+  .gm.on{transform:translate(-50%,0)}
+  .gm::-webkit-scrollbar{display:none}
+  @media (min-width:640px){
+    .gm{bottom:auto;top:50%;border-radius:28px;max-width:410px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;max-height:82vh}
+    .gm.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+  }
+  .gm-head{display:flex;align-items:flex-start;gap:10px}
+  .gm-head .em{
+    width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:0 0 auto;
+    background:linear-gradient(160deg,#F5F1FF,#E6DDFF);box-shadow:0 8px 18px -14px rgba(70,50,120,.8), inset 0 0 0 1px #DED4F8;
+  }
+  .gm-head h3{margin:1px 0 0;font-size:16.5px;font-weight:900;letter-spacing:-.5px}
+  .gm-head .who{margin:4px 0 0;font-size:10.5px;color:#99866F;font-weight:600}
+  .gm-state{
+    display:flex;align-items:flex-start;gap:7px;margin-top:14px;background:#fff;border-radius:13px;padding:10px 12px;
+    font-size:10.8px;font-weight:700;color:#8A7761;line-height:1.55;box-shadow:inset 0 0 0 1px #F2E8DA;word-break:keep-all;
+  }
+  .gm-state .dot{width:6px;height:6px;border-radius:50%;background:#C9B49C;flex:0 0 auto;margin-top:5px}
+  .gm-state.ok{background:#F5FAF6;color:#4F8A59;box-shadow:inset 0 0 0 1px #DCEFDF}
+  .gm-state.ok .dot{background:#68A972}
+  .gm-state.bad{background:#FDF5F4;color:#B4655B;box-shadow:inset 0 0 0 1px #F2DCD8}
+  .gm-state.bad .dot{background:#D98880}
+  .gm-lb{display:block;margin:15px 0 6px;font-size:10px;font-weight:900;color:#A28E75;letter-spacing:.2px}
+  .gm-input{
+    width:100%;border:0;outline:none;background:#fff;border-radius:13px;padding:12px 13px;font-size:12px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px;color:var(--ink);
+    box-shadow:inset 0 0 0 1.4px #EFE4D5;transition:box-shadow .16s;
+  }
+  .gm-input:focus{box-shadow:inset 0 0 0 1.6px #D7C6F2}
+  .gm-input.bad{box-shadow:inset 0 0 0 1.6px #E8AFA6}
+  .gm-row{display:flex;gap:7px;margin-top:10px}
+  .gm-primary{
+    flex:1 1 auto;border:0;border-radius:14px;padding:13px 10px;cursor:pointer;font-family:inherit;
+    background:linear-gradient(160deg,#7C64D8,#5B45A6);color:#fff;font-size:12.5px;font-weight:900;letter-spacing:-.3px;
+    box-shadow:0 12px 24px -16px rgba(92,70,168,.95);transition:transform .14s,opacity .16s;
+  }
+  .gm-primary:active{transform:scale(.98)}
+  .gm-primary:disabled{opacity:.62;cursor:default}
+  .gm-ghost{
+    flex:0 0 auto;border:0;border-radius:14px;padding:13px 15px;cursor:pointer;font-family:inherit;
+    background:#fff;color:#98846E;font-size:11.5px;font-weight:800;box-shadow:var(--shadow-pill);transition:opacity .16s;
+  }
+  .gm-ghost:disabled{opacity:.45;cursor:default}
+  .gm-link{
+    display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;text-decoration:none;
+    font-size:11.5px;font-weight:800;color:#5B45A6;background:#F5F1FF;border-radius:13px;padding:11px;
+    box-shadow:inset 0 0 0 1px #E5DDFB;
+  }
+  .gm-help{margin:11px 2px 0;font-size:9.8px;line-height:1.65;color:#B6A594;font-weight:600;word-break:keep-all}
+
   /* ---------- bottom sheet ---------- */
   .sheet-bg{
     position:fixed;inset:0;background:rgba(48,33,22,.42);backdrop-filter:blur(2.5px);z-index:60;
@@ -440,6 +510,7 @@
         <div class="chat-top">
           <button class="chip on" id="chattyBtn"><span class="k">💬</span>수다모드 <span id="chattyState">ON</span></button>
           <button class="chip" id="resetChat"><span class="k">↺</span>대화 초기화</button>
+          <button class="chip" id="geminiBtn"><span class="k">💎</span><span id="geminiBtnTxt">제미나이 연결</span></button>
         </div>
         <div class="chatscroll" id="thread"></div>
         <div class="composer">
@@ -474,7 +545,7 @@
             <div class="sep"></div>
             <div><b>4</b><span>남은 일</span></div>
             <div class="sep"></div>
-            <div><b>5</b><span>가동 파트</span></div>
+            <div><b id="partCount">5</b><span>가동 파트</span></div>
           </div>
         </div>
         <div class="sec-h">파트별 현황<span class="mini" id="statAt">오늘 기준</span></div>
@@ -485,6 +556,12 @@
           <div class="stat"><div class="em">🐾</div><div class="lb">사료 체감가</div><b>8만 원대</b><div class="sb">로얄캐닌 7.5kg 99,000원</div></div>
           <div class="stat"><div class="em">🗳️</div><div class="lb">주요 일정</div><b>D-1</b><div class="sb">12/3~4 투표 · 마무리 단계</div></div>
           <div class="stat"><div class="em">🌫️</div><div class="lb">우리 동네 미세먼지</div><b>좋음</b><div class="sb">PM10 26 · PM2.5 9 (18:00 관측)</div></div>
+          <div class="stat" id="gemStat">
+            <div class="em">💎</div>
+            <div class="lb">제미나이 · AI 동료</div>
+            <b id="gemStatB">출근 전</b>
+            <div class="sb" id="gemStatSb">API 키를 연결하면 회의실에서 바로 답해요</div>
+          </div>
           <div class="stat wide">
             <div class="em">🐶</div>
             <div class="col"><div class="lb">하리 인스타</div><b>주 6일 캐러셀·릴스</b></div>
@@ -514,6 +591,31 @@
 
 <div class="sheet-bg" id="sheetBg"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true"></aside>
+
+<!-- ================= 제미나이 연결 설정 ================= -->
+<div class="gm-bg" id="gmBg"></div>
+<div class="gm" id="gmModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+  <div class="grab"></div>
+  <div class="gm-head">
+    <div class="em">💎</div>
+    <div>
+      <h3 id="gmTitle">제미나이 연결</h3>
+      <p class="who">회의실에 AI 동료를 출근시켜요</p>
+    </div>
+    <button class="sheet-close" id="gmClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-state" id="gmState"><span class="dot"></span><span>아직 연결 전이에요.</span></div>
+  <label class="gm-lb" for="gmKey">API 키</label>
+  <input class="gm-input" id="gmKey" type="password" placeholder="AIza..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+  <div class="gm-row">
+    <button class="gm-primary" id="gmSave">저장 및 테스트</button>
+    <button class="gm-ghost" id="gmDisconnect">연결 해제</button>
+  </div>
+  <a class="gm-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">🔑 무료 API 키 발급받기</a>
+  <p class="gm-help">
+    API 키는 <b>하리파파님</b> 기기에만 저장되며 외부 서버로 전송되지 않아요. 다만 연결한 뒤 회의실에서 보낸 대화는 답변을 만들기 위해 구글 제미나이 API로만 전달돼요.
+  </p>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -635,6 +737,7 @@
     ledger:{name:"가계부 지킴이", em:"🧾"},
     insta:{name:"인스타", em:"🐾"},
     election:{name:"일정팀", em:"🗳️"},
+    gemini:{name:"제미나이", em:"💎"},
     me:{name:"하리파파", em:"🙂"}
   };
 
@@ -671,7 +774,7 @@
     {id:"n2", text:"주요 일정 투표 12/3~4. 12/2까지 안내 문구 마지막 점검하기.", at:"12월 1일 저장"}
   ];
 
-  const K = {chat:"hari-office-v2-chat", notes:"hari-office-v2-notes", tasks:"hari-office-v2-tasks", motion:"hari-office-v2-motion", chatty:"hari-office-v2-chatty"};
+  const K = {chat:"hari-office-v2-chat", notes:"hari-office-v2-notes", tasks:"hari-office-v2-tasks", motion:"hari-office-v2-motion", chatty:"hari-office-v2-chatty", gemini:"hari-office-gemini-key", gemok:"hari-office-gemini-ok"};
 
   /* ================= 유틸 ================= */
   const $ = (s, r) => (r||document).querySelector(s);
@@ -773,15 +876,16 @@
   function msgHTML(m){
     const u = MEMBERS[m.id] || MEMBERS.hari;
     const me = m.id === "me";
+    const gem = m.id === "gemini";
     if(m.typing){
-      return `<div class="msg" data-typing><div class="av">${u.em}</div><div class="body">
-        <div class="nm">${u.name}</div>
+      return `<div class="msg" data-typing><div class="av${gem ? " gem-av" : ""}">${u.em}</div><div class="body">
+        <div class="nm">${u.name}<span class="tm">답 쓰는 중…</span></div>
         <div class="bub" style="padding:11px 12px"><span class="typing"><i></i><i></i><i></i></span></div></div></div>`;
     }
-    return `<div class="msg ${me ? "me" : ""}">
-      <div class="av">${u.em}</div>
+    return `<div class="msg ${me ? "me" : ""}${gem ? " gem" : ""}">
+      <div class="av${gem ? " gem-av" : ""}">${u.em}</div>
       <div class="body">
-        <div class="nm">${me ? "하리파파" : u.name}<span class="tm">${m.t || ""}</span></div>
+        <div class="nm">${me ? MEMBERS.me.name : u.name}${gem ? (m.warn ? `<span class="badge warn">연결 오류</span>` : `<span class="badge">AI 동료</span>`) : ""}<span class="tm">${m.t || ""}</span></div>
         <div class="bub">${escapeHTML(m.text)}</div>
       </div></div>`;
   }
@@ -859,6 +963,7 @@
   }
   function replyTo(text){
     if(!state.chatty){ toast("수다모드 OFF — 기록만 남겼어요"); return; }
+    if(gemOn()){ gemReply(); return; }
     if(/사진|올렸/.test(text)){
       const ack = [
         "사진 확인했어요! 바로 리뷰 올리고 등록 결과 알려 드릴게요 📸",
@@ -910,6 +1015,218 @@
   });
   $("#resetChat").addEventListener("click", () => {
     state.msgs = SEED.slice(); saveChat(); renderChat(); toast("오늘 대화로 되돌렸어요");
+  });
+
+  /* ================= 제미나이(AI 동료) 실시간 연동 ================= */
+  const GEM = {
+    model: "gemini-2.5-flash",
+    fallback: "gemini-2.0-flash",
+    endpoint: "https://generativelanguage.googleapis.com/v1beta/models/",
+    sys: "너는 '하리네 비서실' 회의실에 출근한 AI 동료 '제미나이'야. 주인(" + MEMBERS.me.name + ")과 총괄 비서 '하리'를 도와 친근하고 유쾌한 존댓말로 2~3문장 이내로 짧고 센스 있게 답해."
+  };
+  let gemKey = "", gemOk = false, gemErr = "";
+  try{
+    gemKey = localStorage.getItem(K.gemini) || "";
+    gemOk = !!gemKey && localStorage.getItem(K.gemok) !== "0";
+  }catch(e){}
+  const gemOn = () => !!(gemKey && gemOk);
+  function maskKey(k){
+    if(!k) return "";
+    return k.length <= 12 ? k.slice(0, 3) + "…" : k.slice(0, 6) + "…" + k.slice(-4);
+  }
+  function persistGem(){
+    try{
+      if(gemKey) localStorage.setItem(K.gemini, gemKey); else localStorage.removeItem(K.gemini);
+      localStorage.setItem(K.gemok, gemOk ? "1" : "0");
+    }catch(e){}
+  }
+  function syncGem(){
+    const on = gemOn();
+    const btn = $("#geminiBtn");
+    if(btn) btn.classList.toggle("gem-on", on);
+    const lab = $("#geminiBtnTxt"); if(lab) lab.textContent = on ? "제미나이 출근 중" : "제미나이 연결";
+    const st = $("#gmState");
+    if(st){
+      st.classList.remove("ok", "bad");
+      if(gemErr){ st.classList.add("bad"); st.innerHTML = `<span class="dot"></span><span>${escapeHTML(gemErr)}</span>`; }
+      else if(on){ st.classList.add("ok"); st.innerHTML = `<span class="dot"></span><span>출근 완료 · ${escapeHTML(maskKey(gemKey))}</span>`; }
+      else if(gemKey){ st.innerHTML = `<span class="dot"></span><span>키는 저장돼 있지만 아직 확인 전이에요 · ${escapeHTML(maskKey(gemKey))}</span>`; }
+      else { st.innerHTML = `<span class="dot"></span><span>아직 연결 전이에요. 키를 넣고 <b>저장 및 테스트</b>를 눌러 주세요.</span>`; }
+    }
+    const inp = $("#gmKey");
+    if(inp) inp.placeholder = gemKey ? "저장된 키 " + maskKey(gemKey) + " · 바꾸려면 새 키 입력" : "AIza...";
+    const dis = $("#gmDisconnect"); if(dis) dis.disabled = !gemKey;
+    const sb = $("#gemStatB"); if(sb) sb.textContent = on ? "출근 중" : (gemKey ? "연결 확인 전" : "출근 전");
+    const sp = $("#gemStatSb"); if(sp) sp.textContent = on ? "회의실에서 실시간으로 답해요 · " + GEM.model : "API 키를 연결하면 회의실에서 바로 답해요";
+    const pc = $("#partCount"); if(pc) pc.textContent = on ? "6" : "5";
+  }
+
+  const gmBg = $("#gmBg"), gmModal = $("#gmModal");
+  function openGem(){
+    gemErr = "";
+    const el = $("#gmKey"); if(el) el.classList.remove("bad");
+    syncGem();
+    gmBg.classList.add("on"); gmModal.classList.add("on");
+    document.body.classList.add("sheet-open");
+    gmModal.scrollTop = 0;
+  }
+  function closeGem(){
+    gmBg.classList.remove("on"); gmModal.classList.remove("on");
+    document.body.classList.remove("sheet-open");
+  }
+
+  async function gemPost(key, model, body){
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 30000);
+    try{
+      const res = await fetch(GEM.endpoint + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: ctl.signal
+      });
+      let data = {};
+      try{ data = await res.json(); }catch(e){}
+      if(!res.ok){
+        const msg = (data && data.error && data.error.message) || ("HTTP " + res.status);
+        const err = new Error(msg); err.status = res.status; throw err;
+      }
+      return data;
+    } finally { clearTimeout(timer); }
+  }
+  function gemCfg(model, thinking){
+    const cfg = { temperature: 0.9, maxOutputTokens: 1024 };
+    if(thinking && /^gemini-2\.5/.test(model)) cfg.thinkingConfig = { thinkingBudget: 0 };
+    return cfg;
+  }
+  function waitABit(ms){ return new Promise(r => setTimeout(r, ms)); }
+  async function gemGenerate(key, contents){
+    const models = [GEM.model, GEM.fallback];
+    let last = null;
+    for(const model of models){
+      const variants = /^gemini-2\.5/.test(model) ? [true, false] : [false];
+      for(const thinking of variants){
+        try{
+          return await gemPost(key, model, {
+            contents,
+            systemInstruction: { parts: [{ text: GEM.sys }] },
+            generationConfig: gemCfg(model, thinking)
+          });
+        }catch(err){
+          last = err;
+          const m = String(err.message || "");
+          const soft = err.status === 404 || /thinking|unknown name|invalid json|invalid argument|not supported/i.test(m) || (err.status === 400 && /model/i.test(m));
+          if(!soft) throw err;
+          await waitABit(120);
+        }
+      }
+    }
+    throw last || new Error("제미나이 모델을 부를 수 없었어요");
+  }
+  function gemText(data){
+    const cand = data && data.candidates && data.candidates[0];
+    if(!cand) return "";
+    const parts = (cand.content && cand.content.parts) || [];
+    return parts.filter(p => p && typeof p.text === "string" && !p.thought).map(p => p.text).join("").trim();
+  }
+  function gemErrText(err){
+    const m = String((err && err.message) || "");
+    if(err && err.name === "AbortError") return "응답이 30초 안에 오지 않아 잠시 멈췄어요. 잠시 뒤 다시 보내 주세요.";
+    if(/API key not valid|API_KEY_INVALID|invalid api key/i.test(m)) return "API 키가 올바르지 않았어요. aistudio에서 키를 다시 복사해 주세요.";
+    if(err && err.status === 403) return "이 키로는 제미나이를 부를 권한이 없어요(403). aistudio에서 API 사용 설정을 확인해 주세요.";
+    if(err && err.status === 429) return "오늘 무료 사용량이 다 찼어요(429). 잠시 뒤나 내일 다시 보내 주세요.";
+    if(err && err.status === 404) return "제미나이 모델을 찾지 못했어요(404). 잠시 뒤 다시 시도해 주세요.";
+    if(/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return "인터넷 연결 때문에 제미나이에 닿지 못했어요. 와이파이나 데이터를 확인해 주세요.";
+    return "제미나이 호출에 문제가 생겼어요." + (m ? " (" + m.slice(0, 70) + ")" : "");
+  }
+  async function gemTest(key){
+    const data = await gemGenerate(key, [{ role: "user", parts: [{ text: "안녕" }] }]);
+    const t = gemText(data);
+    if(!t) throw new Error("답이 비어 있어요");
+    return t;
+  }
+  function gemHistory(){
+    const rows = state.msgs.filter(m => !m.typing && m.text).slice(-6);
+    const out = [];
+    for(const m of rows){
+      const role = m.id === "me" ? "user" : "model";
+      const text = m.id === "me" ? m.text : ((MEMBERS[m.id] || MEMBERS.hari).name + ": " + m.text);
+      const last = out[out.length - 1];
+      if(last && last.role === role) last.parts[0].text += "\n" + text;
+      else out.push({ role, parts: [{ text }] });
+    }
+    while(out.length && out[0].role !== "user") out.shift();
+    return out;
+  }
+  function dropTyping(){ state.msgs = state.msgs.filter(m => !m.typing); }
+  let gemBusy = false, gemQueue = 0;
+  async function gemReply(){
+    if(gemBusy){ gemQueue++; return; }
+    gemBusy = true;
+    state.msgs.push({ id: "gemini", typing: true }); renderChat();
+    try{
+      const contents = gemHistory();
+      const data = await gemGenerate(gemKey, contents);
+      const text = gemText(data);
+      dropTyping();
+      if(text){
+        state.msgs.push({ id: "gemini", text, t: nowTime() });
+        gemOk = true; gemErr = ""; persistGem();
+      }else{
+        state.msgs.push({ id: "gemini", text: "음… 제미나이가 말을 아꼈어요. 한 번만 다시 보내 주시겠어요? 🙏", t: nowTime() });
+      }
+      saveChat(); renderChat(); syncGem();
+    }catch(err){
+      dropTyping();
+      const msg = gemErrText(err);
+      if(/API key not valid|API_KEY_INVALID|invalid api key/i.test(String(err.message || ""))){
+        gemOk = false; gemErr = msg; persistGem(); syncGem();
+      }
+      state.msgs.push({ id: "gemini", text: "⚠️ " + msg, t: nowTime(), warn: true });
+      saveChat(); renderChat();
+    }finally{
+      gemBusy = false;
+      if(gemQueue){ gemQueue--; setTimeout(gemReply, 150); }
+    }
+  }
+
+  $("#geminiBtn").addEventListener("click", openGem);
+  $("#gmBg").addEventListener("click", closeGem);
+  $("#gmClose").addEventListener("click", closeGem);
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape" && gmModal.classList.contains("on")) closeGem();
+  });
+  $("#gmKey").addEventListener("input", () => $("#gmKey").classList.remove("bad"));
+  $("#gmKey").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); $("#gmSave").click(); } });
+  $("#gmSave").addEventListener("click", async () => {
+    const el = $("#gmKey"), btn = $("#gmSave");
+    const key = el.value.trim();
+    if(!key){ el.classList.add("bad"); toast("API 키를 먼저 붙여 넣어 주세요"); return; }
+    if(/\s/.test(key)){ el.classList.add("bad"); toast("키에 띄어쓰기가 섞였어요. 다시 복사해 주세요"); return; }
+    if(key.length < 20){ el.classList.add("bad"); toast("키가 너무 짧아요. 전체 키를 복사해 주세요"); return; }
+    el.classList.remove("bad");
+    gemKey = key; gemOk = false; gemErr = ""; persistGem(); syncGem();
+    btn.disabled = true; btn.textContent = "테스트 중…";
+    const t0 = Date.now();
+    try{
+      await gemTest(key);
+      gemOk = true; gemErr = ""; persistGem();
+      el.value = ""; syncGem();
+      toast("제미나이 출근 완료! 💎 " + ((Date.now() - t0) / 1000).toFixed(1) + "초 만에 인사 받았어요");
+      setTimeout(closeGem, 1600);
+    }catch(err){
+      gemOk = false; gemErr = gemErrText(err); persistGem();
+      el.classList.add("bad"); syncGem();
+      toast("연결 테스트 실패 — 아래 안내를 확인해 주세요");
+    }finally{
+      btn.disabled = false; btn.textContent = "저장 및 테스트";
+    }
+  });
+  $("#gmDisconnect").addEventListener("click", () => {
+    if(!gemKey){ toast("연결된 제미나이가 없어요"); return; }
+    gemKey = ""; gemOk = false; gemErr = ""; persistGem();
+    const el = $("#gmKey"); if(el){ el.value = ""; el.classList.remove("bad"); }
+    syncGem(); toast("제미나이 연결을 해제했어요 · 이제 데모 답글로 돌아가요");
   });
 
   /* ================= 작업실 ================= */
@@ -983,6 +1300,7 @@
   /* ================= 시작 ================= */
   setMotion(store.get(K.motion, true), true);
   syncChatty();
+  syncGem();
   renderChat(); renderTasks(); renderNotes();
   (function stampStatAt(){
     const d = new Date();
