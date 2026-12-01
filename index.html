@@ -594,7 +594,7 @@
 
 <!-- ================= 제미나이 연결 설정 ================= -->
 <div class="gm-bg" id="gmBg"></div>
-<div class="gm" id="gmModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+<div class="gm" id="gmModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" aria-hidden="true" inert>
   <div class="grab"></div>
   <div class="gm-head">
     <div class="em">💎</div>
@@ -1066,11 +1066,13 @@
     gemErr = "";
     const el = $("#gmKey"); if(el) el.classList.remove("bad");
     syncGem();
+    gmModal.removeAttribute("inert"); gmModal.setAttribute("aria-hidden", "false");
     gmBg.classList.add("on"); gmModal.classList.add("on");
     document.body.classList.add("sheet-open");
     gmModal.scrollTop = 0;
   }
   function closeGem(){
+    gmModal.setAttribute("inert", ""); gmModal.setAttribute("aria-hidden", "true");
     gmBg.classList.remove("on"); gmModal.classList.remove("on");
     document.body.classList.remove("sheet-open");
   }
