@@ -1183,9 +1183,12 @@
           const m = String(err.message || "");
           const st = err && err.status;
           const hard = st === 401 || st === 403 || st === 429;   /* 키·권한·사용량 문제만 즉시 중단 */
-          const soft = !hard && (err.name === "AbortError" || st === 404 || st >= 500 || /thinking|unknown name|invalid json|invalid argument|not supported/i.test(m) || (st === 400 && /model/i.test(m)));
+          /* 503(high demand)·5xx 서버 혼잡도 다음 후보 모델로 넘어간다. */
+          const busy = st >= 500 || /high demand|overloaded|unavailable|temporarily|try again/i.test(m);
+          const soft = !hard && (err.name === "AbortError" || st === 404 || busy || /thinking|unknown name|invalid json|invalid argument|not supported/i.test(m) || (st === 400 && /model/i.test(m)));
           if(!soft){ tried.push(model); err.tried = tried.slice(); throw err; }
-          if(err.name === "AbortError") break;   /* 시간 초과면 생각 켜기 변형은 더 느리니 다음 모델로 */
+          /* 시간 초과·서버 혼잡이면 생각 켜기 변형까지 두 번 두드리지 않고 바로 다음 모델로 */
+          if(err.name === "AbortError" || busy) break;
           await waitABit(80);
         }
       }
@@ -1216,6 +1219,7 @@
       const list = tried.slice(0, 3).join(", ") + (tried.length > 3 ? " 외 " + (tried.length - 3) + "개" : "");
       return "이 키로 부를 수 있는 제미나이 모델을 찾지 못했어요(404). 시도: " + list + " — aistudio에서 키의 모델 권한을 확인해 주세요.";
     }
+    if((err && err.status >= 500) || /high demand|overloaded|unavailable|temporarily|try again/i.test(m)) return "구글 서버가 잠깐 붐비고 있어요. 잠시 뒤 다시 눌러 주세요.";
     if(/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return "인터넷 연결 때문에 제미나이에 닿지 못했어요. 와이파이나 데이터를 확인해 주세요.";
     return "제미나이 호출에 문제가 생겼어요." + (m ? " (" + m.slice(0, 70) + ")" : "");
   }
