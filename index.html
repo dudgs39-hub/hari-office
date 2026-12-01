@@ -1269,10 +1269,11 @@
   $("#gmKey").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); $("#gmSave").click(); } });
   $("#gmSave").addEventListener("click", async () => {
     const el = $("#gmKey"), btn = $("#gmSave");
-    const key = el.value.trim();
+    const typed = el.value.trim();
+    const key = typed || gemKey;   /* 저장된 키가 있으면 빈칸으로 다시 테스트 가능 */
     if(!key){ el.classList.add("bad"); toast("API 키를 먼저 붙여 넣어 주세요"); return; }
-    if(/\s/.test(key)){ el.classList.add("bad"); toast("키에 띄어쓰기가 섞였어요. 다시 복사해 주세요"); return; }
-    if(key.length < 20){ el.classList.add("bad"); toast("키가 너무 짧아요. 전체 키를 복사해 주세요"); return; }
+    if(typed && /\s/.test(key)){ el.classList.add("bad"); toast("키에 띄어쓰기가 섞였어요. 다시 복사해 주세요"); return; }
+    if(typed && key.length < 20){ el.classList.add("bad"); toast("키가 너무 짧아요. 전체 키를 복사해 주세요"); return; }
     el.classList.remove("bad");
     gemKey = key; gemOk = false; gemErr = ""; persistGem(); syncGem();
     btn.disabled = true; btn.textContent = "테스트 중…";
