@@ -1065,7 +1065,7 @@
     let ids = [];
     try{
       const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), 8000);
+      const timer = setTimeout(() => ctl.abort(), 4000);   /* 모델 목록 조회는 4초까지만 기다린다 */
       let data = null;
       try{
         const res = await fetch(GEM.list + "?key=" + encodeURIComponent(key), { signal: ctl.signal });
@@ -1129,9 +1129,9 @@
     document.body.classList.remove("sheet-open");
   }
 
-  async function gemPost(key, model, body){
+  async function gemPost(key, model, body, timeoutMs = 12000){
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 30000);
+    const timer = setTimeout(() => ctl.abort(), timeoutMs);
     try{
       const res = await fetch(GEM.endpoint + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key), {
         method: "POST",
@@ -1154,7 +1154,7 @@
     return cfg;
   }
   function waitABit(ms){ return new Promise(r => setTimeout(r, ms)); }
-  async function gemGenerate(key, contents){
+  async function gemGenerate(key, contents, opts){
     const found = await gemDiscoverModels(key);
     const queue = [];
     if(gemModel) queue.push(gemModel);
@@ -1162,23 +1162,30 @@
     const models = queue.slice(0, GEM.maxTry);
     const tried = [];
     let last = null;
+    /* 모델 탐색·연결 테스트 중엔 모델당 10초만 기다려 느린 모델은 바로 다음 후보로 넘어간다.
+       이미 연결된 모델로 긴 대화를 만들 땐 25초까지 기다린다. */
+    const probe = !!(opts && opts.probe) || !gemModel;
     for(const model of models){
       const variants = /^gemini-(2\.5|3)/.test(model) ? [true, false] : [false];
       for(const thinking of variants){
         try{
+          const timeoutMs = probe ? 10000 : (gemModel && model === gemModel ? 25000 : 12000);
           const data = await gemPost(key, model, {
             contents,
             systemInstruction: { parts: [{ text: GEM.sys }] },
             generationConfig: gemCfg(model, thinking)
-          });
+          }, timeoutMs);
           if(!gemText(data)){ last = new Error("답이 비어 있어요"); continue; }
           setGemModel(model);
           return data;
         }catch(err){
           last = err;
           const m = String(err.message || "");
-          const soft = err.status === 404 || /thinking|unknown name|invalid json|invalid argument|not supported/i.test(m) || (err.status === 400 && /model/i.test(m));
+          const st = err && err.status;
+          const hard = st === 401 || st === 403 || st === 429;   /* 키·권한·사용량 문제만 즉시 중단 */
+          const soft = !hard && (err.name === "AbortError" || st === 404 || st >= 500 || /thinking|unknown name|invalid json|invalid argument|not supported/i.test(m) || (st === 400 && /model/i.test(m)));
           if(!soft){ tried.push(model); err.tried = tried.slice(); throw err; }
+          if(err.name === "AbortError") break;   /* 시간 초과면 생각 켜기 변형은 더 느리니 다음 모델로 */
           await waitABit(80);
         }
       }
@@ -1196,7 +1203,11 @@
   }
   function gemErrText(err){
     const m = String((err && err.message) || "");
-    if(err && err.name === "AbortError") return "응답이 30초 안에 오지 않아 잠시 멈췄어요. 잠시 뒤 다시 보내 주세요.";
+    if(err && err.name === "AbortError"){
+      const tried = (err.tried && err.tried.length) ? err.tried : [gemModel || GEM.model];
+      const list = tried.slice(0, 3).join(", ") + (tried.length > 3 ? " 외 " + (tried.length - 3) + "개" : "");
+      return "응답이 늦어 잠시 멈췄어요(시도: " + list + "). 잠시 뒤 다시 눌러 주세요.";
+    }
     if(/API key not valid|API_KEY_INVALID|invalid api key/i.test(m)) return "API 키가 올바르지 않았어요. aistudio에서 키를 다시 복사해 주세요.";
     if(err && err.status === 403) return "이 키로는 제미나이를 부를 권한이 없어요(403). aistudio에서 API 사용 설정을 확인해 주세요.";
     if(err && err.status === 429) return "오늘 무료 사용량이 다 찼어요(429). 잠시 뒤나 내일 다시 보내 주세요.";
@@ -1209,7 +1220,7 @@
     return "제미나이 호출에 문제가 생겼어요." + (m ? " (" + m.slice(0, 70) + ")" : "");
   }
   async function gemTest(key){
-    const data = await gemGenerate(key, [{ role: "user", parts: [{ text: "안녕" }] }]);
+    const data = await gemGenerate(key, [{ role: "user", parts: [{ text: "안녕" }] }], { probe: true });
     const t = gemText(data);
     if(!t) throw new Error("답이 비어 있어요");
     return t;
