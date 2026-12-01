@@ -45,7 +45,8 @@
 - 키는 이 브라우저 `localStorage`의 `hari-office-gemini-key`에만 저장되고, 회의실 대화는 답변을 만들 때만 Google Gemini API로 전달됩니다
 - 저장하면 먼저 키로 쓸 수 있는 모델을 자동 탐색(`GET /v1beta/models`)한 뒤 flash 최신순으로 `안녕` 테스트 호출, 결과를 토스트·상태 줄로 표시
 - 탐색한 후보를 차례로 시도해 성공한 모델을 `localStorage`의 `hari-office-gemini-model`에 기억하고 상태 줄에 `출근 완료 · 모델명 · 키`로 표시(다음부터는 그 모델을 먼저 호출)
-- 모델 목록 조회가 막히면 기본 후보(`gemini-2.5-flash`, `gemini-flash-latest`, `gemini-2.0-flash`, `gemini-1.5-flash`)로 시도하고, 404면 실제로 시도한 모델명을 오류 안내에 함께 표시
+- 모델 목록 조회가 막히면 기본 후보(`gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`)로 시도하고, 404면 실제로 시도한 모델명을 오류 안내에 함께 표시
+- 2026-12 기준 `gemini-2.5-flash`·`gemini-2.0-flash`는 서비스 종료(404)되어, 하드코딩 목록 대신 목록 조회 결과에서 flash 계열·최신 버전 순으로 고릅니다
 - 연결 후 수다모드 ON에서 메시지를 보내면 최근 대화 6건을 문맥으로 Gemini가 답하고, `💎 제미나이` 버블(아바타·`AI 동료` 배지)로 도착
 - 연결이 없거나 `연결 해제`를 누르면 기존 데모 자동 답글이 그대로 동작, 비서현황 카드의 제미나이 상태와 `가동 파트` 숫자(5↔6)도 함께 바뀝니다
 
@@ -87,7 +88,7 @@ hari-office/
 | 회의실 시드 대화 | `SEED` 배열 / 답글 문구는 `REPLIES`, 라우팅은 `RULES` |
 | 작업실 목록 | `TASKS` 배열 |
 | 기본 메모 | `DEFAULT_NOTES` |
-| 제미나이 모델 후보·시스템 지시문 | `GEM` 객체 (`defaults`, `maxTry`, `sys`) · 자동 탐색은 `gemDiscoverModels()` |
+| 제미나이 모델 후보·시스템 지시문 | `GEM` 객체 (`defaults`, `maxTry`, `sys`) · 자동 탐색·정렬은 `gemDiscoverModels()` / `gemSortModels()` |
 | 색감 | `:root` 변수(`--bg`, `--wood`, `--ink` …) |
 
 ## 개인정보 처리

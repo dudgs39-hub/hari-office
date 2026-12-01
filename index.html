@@ -1023,8 +1023,8 @@
     fallback: "gemini-2.0-flash",
     endpoint: "https://generativelanguage.googleapis.com/v1beta/models/",
     list: "https://generativelanguage.googleapis.com/v1beta/models",
-    defaults: ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash", "gemini-1.5-flash"],
-    maxTry: 6,
+    defaults: ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash-lite"],
+    maxTry: 8,
     sys: "너는 '하리네 비서실' 회의실에 출근한 AI 동료 '제미나이'야. 주인(" + MEMBERS.me.name + ")과 총괄 비서 '하리'를 도와 친근하고 유쾌한 존댓말로 2~3문장 이내로 짧고 센스 있게 답해."
   };
   let gemKey = "", gemOk = false, gemErr = "", gemModel = "";
@@ -1045,21 +1045,19 @@
     }catch(e){}
   }
   /* 모델 자동 탐색: 이 키로 부를 수 있는 generateContent 모델을 찾아 최신 flash 우선으로 정렬 */
-  const GEM_SKIP = /(embedding|imagen|veo|aqa|tts|audio|robotics|computer-use|image)/i;
-  function gemModelRank(id){
+  const GEM_SKIP = /(embedding|imagen|veo|omni|lyria|genie|nano|transcribe|live|aqa|tts|audio|robotics|computer-use|image)/i;
+  function gemModelKey(id){
     const n = String(id || "").replace(/^models\//, "").toLowerCase();
-    if(!n) return 99;
-    if(/^gemini-3/.test(n) && /flash/.test(n)) return 0;
-    if(n === "gemini-2.5-flash") return 1;
-    if(n === "gemini-flash-latest") return 2;
-    if(n === "gemini-2.0-flash") return 3;
-    if(/^gemini-.*flash/.test(n)) return 4;
-    if(/^gemini-/.test(n)) return 5;
-    return 9;
+    const v = parseFloat((n.match(/^gemini-(\d+(?:\.\d+)?)/) || [0, "0"])[1]) || 0;
+    return {
+      flash: /flash/.test(n) ? 0 : 1,
+      v: v,
+      noise: /lite/.test(n) ? 2 : /preview|exp|experimental/.test(n) ? 1 : /thinking|vision|8b/.test(n) ? 3 : 0
+    };
   }
-  function gemModelTie(id){
-    const n = String(id || "").toLowerCase();
-    return /lite|preview|exp|thinking|8b|vision/.test(n) ? 1 : 0;
+  function gemSortModels(a, b){
+    const ka = gemModelKey(a), kb = gemModelKey(b);
+    return (ka.flash - kb.flash) || (kb.v - ka.v) || (ka.noise - kb.noise) || String(a).localeCompare(String(b));
   }
   let gemFound = null, gemFoundKey = "";
   async function gemDiscoverModels(key){
@@ -1082,7 +1080,7 @@
         if(GEM_SKIP.test(id)) continue;
         if(ids.indexOf(id) < 0) ids.push(id);
       }
-      ids.sort((a, b) => (gemModelRank(a) - gemModelRank(b)) || (gemModelTie(a) - gemModelTie(b)) || a.localeCompare(b));
+      ids.sort(gemSortModels);
     }catch(e){}
     if(!ids.length) ids = GEM.defaults.slice();   /* ListModels가 막히면 기본 후보로 */
     gemFound = ids.slice(); gemFoundKey = key;
