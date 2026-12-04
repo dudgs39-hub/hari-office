@@ -429,6 +429,107 @@
   }
   .go:active{transform:scale(.985)}
 
+  /* ---------- 공용 우편함 (📮) ---------- */
+  .gm [hidden]{display:none !important}
+  .mb-btn{
+    flex:0 0 auto;border:0;background:#fff;width:36px;height:36px;border-radius:50%;position:relative;
+    display:grid;place-items:center;font-size:16px;line-height:1;cursor:pointer;margin-left:6px;
+    box-shadow:var(--shadow-pill);transition:transform .14s, background .18s;
+  }
+  .mb-btn:active{transform:scale(.94)}
+  .mb-btn.on{background:linear-gradient(160deg,#F6EBDC,#EFE0CC);box-shadow:inset 0 0 0 1px #EBD9C2, 0 6px 16px -12px rgba(122,78,45,.6)}
+  .mb-btn .dot-badge{
+    position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;
+    background:#D96B5E;color:#fff;font-size:9px;font-weight:900;display:none;place-items:center;line-height:1;
+    box-shadow:0 3px 8px -3px rgba(180,70,60,.8);font-style:normal;
+  }
+  .mb-btn.has .dot-badge{display:grid}
+
+  .mb-entry{margin:2px 0 12px;padding:13px 14px}
+  .mb-entry-h{display:flex;align-items:center;gap:10px}
+  .mb-entry-h .em{
+    width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;flex:0 0 auto;
+    background:#fff;box-shadow:inset 0 0 0 1px #F1E7D9, 0 8px 18px -14px rgba(90,60,40,.8);
+  }
+  .mb-entry-h .col{min-width:0;display:flex;flex-direction:column}
+  .mb-entry-h b{font-size:13.5px;font-weight:900;letter-spacing:-.4px}
+  .mb-entry-h .sb{font-size:9.5px;color:#AD9880;font-weight:700;margin-top:2px}
+  .mb-entry.on .mb-entry-h .sb{color:#5A8C63}
+  .mb-entry-p{margin:9px 0 10px;font-size:10.5px;line-height:1.6;color:#8C7C6C;font-weight:500;word-break:keep-all}
+
+  .mb-bar{display:flex;align-items:center;gap:8px;margin-top:13px}
+  .mb-count{font-size:9.5px;color:#B6A594;font-weight:700}
+  .mb-refresh{
+    border:0;background:#fff;border-radius:999px;padding:8px 12px;font-family:inherit;font-size:10.5px;font-weight:800;
+    color:var(--wood-2);box-shadow:var(--shadow-pill);cursor:pointer;margin-left:auto;
+  }
+  .mb-refresh:active{transform:scale(.96)}
+
+  .mb-compose{position:relative;background:#fff;border-radius:16px;padding:11px;margin-top:10px;box-shadow:inset 0 0 0 1px #F2E8DA;transition:box-shadow .16s}
+  .mb-compose.over{box-shadow:inset 0 0 0 2px #D7B98F}
+  .mb-to{display:flex;gap:5px;margin-bottom:8px}
+  .mb-chip{
+    border:0;background:#FBF7F1;border-radius:999px;padding:6px 10px;font-family:inherit;font-size:10px;font-weight:800;
+    color:#98846E;cursor:pointer;box-shadow:inset 0 0 0 1px #F0E6D8;
+  }
+  .mb-chip.on{background:var(--wood-soft);color:var(--wood-2);box-shadow:inset 0 0 0 1px var(--wood-line)}
+  #mbTitleIn{
+    width:100%;border:0;outline:none;background:#FBF7F1;border-radius:11px;padding:10px 12px;font-family:inherit;
+    font-size:12px;color:var(--ink);margin-bottom:6px;
+  }
+  #mbBody{
+    width:100%;border:0;outline:none;resize:none;background:#FBF7F1;border-radius:11px;padding:11px 12px;font-family:inherit;
+    font-size:12px;line-height:1.65;color:var(--ink);min-height:74px;
+  }
+  #mbTitleIn::placeholder,#mbBody::placeholder{color:#BCAA93}
+  .mb-attach{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}
+  .mb-file{
+    display:inline-flex;align-items:center;gap:5px;background:#FBF7F1;border-radius:999px;padding:7px 11px;
+    font-size:10px;font-weight:800;color:var(--wood-2);cursor:pointer;box-shadow:inset 0 0 0 1px #F0E6D8;white-space:nowrap;
+  }
+  .mb-files{font-size:9.5px;color:#B6A594;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mb-files.on{color:#8C6A45;font-weight:800}
+
+  .mb-item{
+    background:#fff;border-radius:15px;padding:11px 12px 10px;margin-top:8px;
+    box-shadow:0 8px 18px -18px rgba(90,60,40,.7), inset 0 0 0 1px #F2E8DA;
+  }
+  .mb-item-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .mb-who{font-size:9.5px;font-weight:900;border-radius:99px;padding:2.5px 7px;background:#F6EBDC;color:#8C5A32;letter-spacing:-.2px}
+  .mb-who.hari{background:#F4F9F4;color:#4F8A59}
+  .mb-who.gemini{background:#F5F1FF;color:#5B45A6}
+  .mb-when{margin-left:auto;font-size:9px;color:#B6A594;font-weight:600}
+  .mb-item h5{margin:2px 0 4px;font-size:12.5px;font-weight:900;letter-spacing:-.3px;line-height:1.4;color:#4A382A}
+  .mb-item p{margin:0;font-size:11.6px;line-height:1.65;color:#4B3A2C;white-space:pre-wrap;word-break:break-word}
+  .mb-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+  .mb-thumb{border:0;padding:0;background:#F3E8D8;border-radius:10px;overflow:hidden;aspect-ratio:1/1;cursor:pointer}
+  .mb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .mb-acts{display:flex;gap:5px;margin-top:9px}
+  .mb-act{
+    border:0;background:#FBF7F1;border-radius:999px;padding:6px 10px;font-family:inherit;font-size:9.8px;font-weight:800;
+    color:#8C6A45;cursor:pointer;box-shadow:inset 0 0 0 1px #F0E6D8;
+  }
+  .mb-act.del{color:#B4655B;margin-left:auto}
+  .mb-act:active{transform:scale(.96)}
+  .mb-setup-row{display:flex;gap:7px;margin-top:10px}
+  .mb-setup-row .gm-link,.mb-setup-row .gm-ghost{flex:1 1 auto;margin-top:0}
+
+  .mb-view{
+    position:fixed;inset:0;z-index:90;background:rgba(28,18,10,.94);display:none;
+    flex-direction:column;align-items:center;justify-content:center;
+    padding:20px calc(14px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  }
+  .mb-view.on{display:flex}
+  .mb-view img{max-width:100%;max-height:74dvh;border-radius:12px;object-fit:contain;background:#1D140C}
+  .mb-view-close{
+    position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;border:0;width:34px;height:34px;border-radius:50%;
+    background:rgba(255,255,255,.16);color:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center;
+  }
+  .mb-view-row{display:flex;gap:8px;margin-top:14px;width:100%;max-width:330px}
+  .mb-view-row .gm-link{flex:1 1 auto;margin-top:0;color:#F3E7D6;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+
+  @media (max-width:364px){ .status-pill{padding:7px 10px;font-size:10px} .mb-btn{width:32px;height:32px;font-size:14px;margin-left:4px} }
+
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;
     background:rgba(58,44,32,.94);color:#fff;font-size:11px;font-weight:700;padding:10px 16px;border-radius:999px;
@@ -450,6 +551,7 @@
         <div class="sub"><span class="live-dot"></span>하리파파님 전용 · 하리 본부</div>
       </div>
       <div class="status-pill"><span class="live-dot"></span>가동 중</div>
+      <button class="mb-btn" id="mbOpen" aria-label="공용 우편함 열기">📮<i class="dot-badge">0</i></button>
     </header>
 
     <nav class="tabs" id="tabs">
@@ -522,6 +624,17 @@
 
       <!-- ================= 작업실 ================= -->
       <section class="screen" id="s-work">
+        <div class="card mb-entry" id="mbEntry">
+          <div class="mb-entry-h">
+            <div class="em">📮</div>
+            <div class="col">
+              <b>공용 우편함</b>
+              <span class="sb" id="mbEntryState">연결 전</span>
+            </div>
+          </div>
+          <p class="mb-entry-p">폰 사진과 글을 올려 두면 하리·AI 작업실에서 바로 꺼내 써요. 블로그 초안은 ‘📋 복사’ 한 번으로 붙여넣기!</p>
+          <button class="btn-primary" id="mbOpen2" style="width:100%">우편함 열기</button>
+        </div>
         <div class="card">
           <div class="prog">
             <div class="num" id="progNum">4<span style="font-size:13px;color:#B6A594;font-weight:800">/8</span></div>
@@ -616,6 +729,71 @@
     API 키는 <b>하리파파님</b> 기기에만 저장되며 외부 서버로 전송되지 않아요. 다만 연결한 뒤 회의실에서 보낸 대화는 답변을 만들기 위해 구글 제미나이 API로만 전달돼요.
   </p>
 </div>
+<!-- ================= 공용 우편함 (Supabase · 글 + 사진) ================= -->
+<div class="gm-bg" id="mbBg"></div>
+<div class="gm" id="mbModal" role="dialog" aria-modal="true" aria-labelledby="mbTitleH" aria-hidden="true" inert>
+  <div class="grab"></div>
+  <div class="gm-head">
+    <div class="em">📮</div>
+    <div>
+      <h3 id="mbTitleH">공용 우편함</h3>
+      <p class="who">사진과 글을 하리·AI 작업실과 주고받아요</p>
+    </div>
+    <button class="sheet-close" id="mbClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-state" id="mbState"><span class="dot"></span><span>아직 연결 전이에요.</span></div>
+
+  <div id="mbSetup">
+    <label class="gm-lb" for="mbUrl">SUPABASE 프로젝트 URL</label>
+    <input class="gm-input" id="mbUrl" type="url" inputmode="url" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <label class="gm-lb" for="mbKey">anon public key</label>
+    <input class="gm-input" id="mbKey" type="password" placeholder="eyJ..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <div class="gm-row">
+      <button class="gm-primary" id="mbSave">저장 및 테스트</button>
+      <button class="gm-ghost" id="mbDisconnect" disabled>연결 해제</button>
+    </div>
+    <div class="mb-setup-row">
+      <button class="gm-ghost" id="mbSqlCopy">📋 세팅 SQL 복사</button>
+      <a class="gm-link" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">🗄️ Supabase 열기</a>
+    </div>
+    <p class="gm-help">
+      주소와 anon 키는 <b>이 기기(localStorage)</b>에만 저장되고 공개 페이지 코드에는 들어가지 않아요.
+      Supabase SQL Editor에서 <b>세팅 SQL</b>을 한 번 실행하면 글 표와 사진 버킷(<b>hari-mailbox</b>)이 만들어져요.
+      사진은 공개 버킷이라 주소를 아는 사람은 볼 수 있으니, 민감한 사진은 올리지 마세요.
+    </p>
+  </div>
+
+  <div id="mbMain" hidden>
+    <div class="mb-bar">
+      <span class="mb-count" id="mbCount"></span>
+      <button class="mb-refresh" id="mbRefresh">↻ 새로고침</button>
+    </div>
+    <div class="mb-compose" id="mbCompose">
+      <div class="mb-to" id="mbTo">
+        <button class="mb-chip on" data-sender="user">🙂 나</button>
+        <button class="mb-chip" data-sender="hari">🐶 하리</button>
+        <button class="mb-chip" data-sender="gemini">💎 제미나이</button>
+      </div>
+      <input id="mbTitleIn" type="text" placeholder="제목 (선택)" maxlength="120" autocomplete="off" />
+      <textarea id="mbBody" placeholder="하리·AI에게 남길 글 · 블로그 초안도 여기에 붙여넣으면 돼요" maxlength="4000"></textarea>
+      <div class="mb-attach">
+        <label class="mb-file">📷 사진 첨부<input id="mbFile" type="file" accept="image/*" multiple hidden /></label>
+        <span class="mb-files" id="mbFiles">사진 없음 · 여러 장 가능</span>
+      </div>
+      <div class="gm-row"><button class="gm-primary" id="mbSend">보내기</button></div>
+    </div>
+    <div id="mbList"></div>
+  </div>
+</div>
+<div class="mb-view" id="mbView" aria-hidden="true">
+  <button class="mb-view-close" id="mbViewClose" aria-label="닫기">✕</button>
+  <img id="mbViewImg" alt="첨부 사진 크게 보기" />
+  <div class="mb-view-row">
+    <a class="gm-link" id="mbViewDl" href="#" download>⬇ 다운로드</a>
+    <a class="gm-link" id="mbViewOpen" href="#" target="_blank" rel="noopener noreferrer">↗ 새 탭</a>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1382,11 +1560,506 @@
     store.set(K.notes, notes); renderNotes(); toast("메모를 지웠어요");
   });
 
+  /* ================= 공용 우편함 (Supabase · 글 + 사진) =================
+     · 주소·anon 키는 이 기기 localStorage 에만 저장한다 (공개 저장소 코드에 넣지 않는다).
+     · 외부 라이브러리 없이 REST / Storage REST 를 fetch 로 직접 부른다.
+     · mailbox_messages.image_url 에는 사진 주소를 줄바꿈으로 여러 개 넣을 수 있다. */
+  const SBK = { url:"hari-office-sb-url", key:"hari-office-sb-key", ok:"hari-office-sb-ok", seen:"hari-office-sb-seen" };
+  const SB = { table:"mailbox_messages", bucket:"hari-mailbox", url:"", key:"", ok:false, err:"", busy:false, loading:false, msgs:[], files:[], sender:"user" };
+  try{
+    SB.url = localStorage.getItem(SBK.url) || "";
+    SB.key = localStorage.getItem(SBK.key) || "";
+    SB.ok = !!SB.url && !!SB.key && localStorage.getItem(SBK.ok) !== "0";
+  }catch(e){}
+  const sbHasKey = () => !!(SB.url && SB.key);
+  const sbOn = () => !!(SB.url && SB.key && SB.ok);
+  function sbBase(){ return String(SB.url || "").trim().replace(/\/+$/, ""); }
+  function sbHost(){ return sbBase().replace(/^https?:\/\//i, "").replace(/\/.*$/, ""); }
+  function sbMask(s){ if(!s) return ""; return s.length <= 14 ? s.slice(0, 6) + "…" : s.slice(0, 9) + "…" + s.slice(-4); }
+  function sbPersist(){
+    try{
+      if(SB.url) localStorage.setItem(SBK.url, SB.url); else localStorage.removeItem(SBK.url);
+      if(SB.key) localStorage.setItem(SBK.key, SB.key); else localStorage.removeItem(SBK.key);
+      localStorage.setItem(SBK.ok, SB.ok ? "1" : "0");
+    }catch(e){}
+  }
+  function sbAbort(ms){
+    const ctl = new AbortController();
+    const t = setTimeout(() => { try{ ctl.abort(); }catch(e){} }, ms || 15000);
+    return { signal: ctl.signal, done(){ clearTimeout(t); } };
+  }
+  async function sbCall(base, key, path, opt, timeoutMs){
+    const t = sbAbort(timeoutMs || 15000);
+    const o = Object.assign({}, opt || {});
+    o.headers = Object.assign({ apikey: key, Authorization: "Bearer " + key }, o.headers || {});
+    o.signal = t.signal;
+    try{
+      const res = await fetch(base + path, o);
+      let text = "";
+      try{ text = await res.text(); }catch(e){}
+      let data = null;
+      if(text){ try{ data = JSON.parse(text); }catch(e){ data = null; } }
+      return { ok: !!res.ok, status: res.status, data, text };
+    } finally { t.done(); }
+  }
+  function sbFail(r){
+    const d = (r && r.data) || {};
+    const msg = d.message || (d.error && (d.error.message || d.error)) || "";
+    const e = new Error(String(msg || ("HTTP " + (r && r.status))));
+    e.status = r && r.status;
+    e.body = (r && r.text) || "";
+    return e;
+  }
+  function sbErrText(e){
+    const m = String((e && e.message) || "");
+    const st = e && e.status;
+    if(e && e.name === "AbortError") return "응답이 늦어 잠시 멈췄어요. 잠시 뒤 다시 시도해 주세요.";
+    if(/Failed to fetch|NetworkError|Load failed|network|ERR_NAME|ERR_INTERNET/i.test(m)) return "우편함 주소에 닿지 못했어요. 주소(https://….supabase.co)와 인터넷 연결을 확인해 주세요.";
+    if(st === 401) return "anon 키가 올바르지 않아요. Supabase → Project Settings → API 의 anon public 키를 다시 복사해 주세요.";
+    if(st === 403) return "권한이 막혀 있어요(403). SQL Editor 에서 우편함 정책(allow_all_mailbox)을 다시 실행해 주세요.";
+    if(/PGRST205|Could not find the table|relation .* does not exist|schema cache/i.test(m)) return "우편함 표를 찾지 못했어요. SQL Editor 에서 ‘세팅 SQL’을 한 번 실행해 주세요.";
+    if(st === 404) return "주소나 표를 찾지 못했어요(404). 프로젝트 URL 과 ‘세팅 SQL’ 실행 여부를 확인해 주세요.";
+    if(st === 409) return "같은 이름의 사진이 이미 있어요(409). 다시 한 번만 보내 주세요.";
+    if(st === 413) return "사진이 너무 커요(413). 한 장에 10MB 아래로 줄여 주세요.";
+    if(st === 400 && /bucket|not found|mime/i.test(m)) return "사진 저장소(hari-mailbox)를 찾지 못했어요. ‘세팅 SQL’로 버킷을 만들어 주세요.";
+    if(st >= 500) return "Supabase 가 잠깐 붐비고 있어요. 잠시 뒤 다시 시도해 주세요.";
+    return "우편함에 문제가 생겼어요." + (m ? " (" + m.slice(0, 80) + ")" : "");
+  }
+  async function sbTest(url, key){
+    const base = String(url || "").trim().replace(/\/+$/, "");
+    const r = await sbCall(base, key, "/rest/v1/" + SB.table + "?select=id&limit=1", { method:"GET" }, 12000);
+    if(!r.ok) throw sbFail(r);
+    return true;
+  }
+  async function sbCheckBucket(base, key){
+    try{
+      const r = await sbCall(base, key, "/storage/v1/bucket/" + SB.bucket, { method:"GET" }, 8000);
+      if(r.ok) return "ok";
+      return r.status === 404 ? "missing" : "unknown";
+    }catch(e){ return "unknown"; }
+  }
+
+  /* ---------- 목록 ---------- */
+  async function sbLoad(opts){
+    if(!sbOn()){ renderMailbox(); return; }
+    if(SB.loading) return;
+    SB.loading = true;
+    if(!(opts && opts.silent)) setMbState("", "우편함을 불러오는 중…");
+    try{
+      const r = await sbCall(sbBase(), SB.key,
+        "/rest/v1/" + SB.table + "?select=id,sender,title,body,image_url,created_at&order=created_at.desc&limit=30",
+        { method:"GET" }, 15000);
+      if(!r.ok) throw sbFail(r);
+      SB.msgs = Array.isArray(r.data) ? r.data : [];
+      SB.err = "";
+      renderMailbox();
+      if(SB.err === "" && sbHasKey()) setMbState("ok", "우편함 연결됨 · " + sbHost() + " · " + SB.msgs.length + "통");
+    }catch(e){
+      SB.err = sbErrText(e);
+      setMbState("err", SB.err);
+      renderMailbox();
+    }finally{
+      SB.loading = false;
+    }
+  }
+  async function sbBadgeRefresh(){
+    if(!sbOn()) return;
+    try{
+      const r = await sbCall(sbBase(), SB.key,
+        "/rest/v1/" + SB.table + "?select=id,created_at&order=created_at.desc&limit=30", { method:"GET" }, 12000);
+      if(!r.ok) return;
+      const seen = Number(store.get(SBK.seen, 0)) || 0;
+      const rows = Array.isArray(r.data) ? r.data : [];
+      let n = 0;
+      if(seen > 0){
+        for(const row of rows){ const t = Date.parse(sbISO(row.created_at)); if(t && t > seen) n++; }
+      }
+      setMbBadge(n);
+    }catch(e){}
+  }
+  function sbMarkSeen(){
+    store.set(SBK.seen, Date.now());
+    setMbBadge(0);
+  }
+  function setMbBadge(n){
+    const b = $("#mbOpen");
+    if(!b) return;
+    const badge = b.querySelector(".dot-badge");
+    if(!badge) return;
+    if(n > 0){ badge.textContent = n > 9 ? "9+" : String(n); b.classList.add("has"); }
+    else { badge.textContent = ""; b.classList.remove("has"); }
+  }
+
+  /* ---------- 사진 ---------- */
+  function sbISO(value){
+    return String(value || "").replace(" ", "T").replace(/\.(\d{3})\d+/, ".$1").replace(/\+00:00$/, "Z");
+  }
+  function sbFileName(file){
+    let n = String(file.name || "photo").toLowerCase().replace(/[^a-z0-9._-]+/g, "_").replace(/_+/g, "_").replace(/^[_.]+|[_.]+$/g, "");
+    if(!n) n = "photo";
+    if(!/\.[a-z0-9]{2,5}$/.test(n)){
+      const t = String(file.type || "").split("/")[1] || "jpeg";
+      n += "." + (/^(jpeg|jpg|png|webp|heic|gif|avif)$/.test(t) ? (t === "jpeg" ? "jpg" : t) : "jpg");
+    }
+    return n.slice(-60);
+  }
+  async function sbUpload(file){
+    const path = Date.now() + "_" + Math.random().toString(36).slice(2, 6) + "_" + sbFileName(file);
+    const t = sbAbort(60000);
+    let res = null;
+    try{
+      res = await fetch(sbBase() + "/storage/v1/object/" + SB.bucket + "/" + encodeURI(path), {
+        method:"POST",
+        headers:{
+          apikey: SB.key,
+          Authorization: "Bearer " + SB.key,
+          "Content-Type": file.type || "application/octet-stream",
+          "cache-control": "3600",
+          "x-upsert": "false"
+        },
+        body: file,
+        signal: t.signal
+      });
+    }catch(e){
+      if(e && e.name === "AbortError") throw new Error("사진 올리기가 늦어 멈췄어요. 사진 수를 줄이거나 다시 시도해 주세요.");
+      throw e;
+    }finally{ t.done(); }
+    let data = null;
+    try{ data = await res.json(); }catch(e){}
+    if(!res.ok){
+      const e = new Error(String((data && (data.message || data.error)) || ("HTTP " + res.status)));
+      e.status = res.status;
+      throw e;
+    }
+    return sbBase() + "/storage/v1/object/public/" + SB.bucket + "/" + encodeURI(path);
+  }
+  function sbImgs(m){
+    const raw = String((m && m.image_url) || "").trim();
+    if(!raw) return [];
+    if(/^\[/.test(raw)){
+      try{
+        const arr = JSON.parse(raw);
+        if(Array.isArray(arr)) return arr.map(u => String(u)).filter(u => /^https?:/i.test(u));
+      }catch(e){}
+    }
+    return raw.split(/[\s,]+/).filter(u => /^https?:/i.test(u));
+  }
+
+  /* ---------- 보내기 / 지우기 / 복사 ---------- */
+  async function sbSend(){
+    if(!sbOn()){ toast("먼저 우편함을 연결해 주세요"); return; }
+    if(SB.busy) return;
+    const titleEl = $("#mbTitleIn"), bodyEl = $("#mbBody"), btn = $("#mbSend");
+    const title = titleEl.value.trim(), body = bodyEl.value.trim();
+    if(!title && !body && !SB.files.length){ toast("보낼 글을 적거나 사진을 골라 주세요"); bodyEl.focus(); return; }
+    SB.busy = true; btn.disabled = true;
+    try{
+      const urls = [];
+      for(let i = 0; i < SB.files.length; i++){
+        btn.textContent = "사진 " + (i + 1) + "/" + SB.files.length + " 올리는 중…";
+        urls.push(await sbUpload(SB.files[i]));
+      }
+      btn.textContent = "보내는 중…";
+      const r = await sbCall(sbBase(), SB.key, "/rest/v1/" + SB.table, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", Prefer:"return=representation" },
+        body: JSON.stringify({ sender: SB.sender, title: title, body: body, image_url: urls.length ? urls.join("\n") : null })
+      }, 20000);
+      if(!r.ok) throw sbFail(r);
+      titleEl.value = ""; bodyEl.value = ""; sbClearFiles();
+      SB.err = "";
+      toast(urls.length ? "사진 " + urls.length + "장과 함께 보냈어요 📮" : "우편함에 보냈어요 📮");
+      await sbLoad({ silent:true });
+      sbMarkSeen();
+    }catch(e){
+      SB.err = sbErrText(e);
+      setMbState("err", SB.err);
+      toast("보내지 못했어요 — 위 안내를 확인해 주세요");
+    }finally{
+      SB.busy = false; btn.disabled = false; btn.textContent = "보내기";
+    }
+  }
+  async function sbDelete(id){
+    if(!sbOn() || SB.busy) return;
+    if(!confirm("이 글을 우편함에서 지울까요? 되돌릴 수 없어요.")) return;
+    SB.busy = true;
+    try{
+      const r = await sbCall(sbBase(), SB.key,
+        "/rest/v1/" + SB.table + "?id=eq." + encodeURIComponent(String(id)),
+        { method:"DELETE", headers:{ Prefer:"return=minimal" } }, 15000);
+      if(!r.ok) throw sbFail(r);
+      SB.msgs = SB.msgs.filter(m => String(m.id) !== String(id));
+      renderMailbox();
+      toast("우편함에서 지웠어요");
+    }catch(e){
+      SB.err = sbErrText(e);
+      setMbState("err", SB.err);
+      toast("지우지 못했어요 — 위 안내를 확인해 주세요");
+    }finally{
+      SB.busy = false;
+    }
+  }
+  function sbCopyText(text){
+    const done = () => toast("복사했어요 · 붙여넣기 하세요 📋");
+    const fallback = () => {
+      try{
+        const ta = document.createElement("textarea");
+        ta.value = String(text || "");
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if(ok) done(); else toast("복사가 막혔어요 · 글을 길게 눌러 직접 복사해 주세요");
+      }catch(e){ toast("복사가 막혔어요 · 글을 길게 눌러 직접 복사해 주세요"); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(String(text || "")).then(done, fallback);
+    } else fallback();
+  }
+
+  /* ---------- 화면 ---------- */
+  const SB_WHO = { user:{ em:"🙂", name:"나" }, hari:{ em:"🐶", name:"하리" }, gemini:{ em:"💎", name:"제미나이" } };
+  function mbTime(value){
+    const d = new Date(sbISO(value));
+    if(isNaN(d.getTime())) return "";
+    const now = new Date();
+    const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    const hh = d.getHours(), mm = String(d.getMinutes()).padStart(2, "0");
+    const ampm = hh < 12 ? "오전" : "오후";
+    const h12 = hh % 12 === 0 ? 12 : hh % 12;
+    return sameDay ? (ampm + " " + h12 + ":" + mm) : ((d.getMonth() + 1) + "/" + d.getDate() + " " + ampm + " " + h12 + ":" + mm);
+  }
+  function renderMailbox(){
+    const list = $("#mbList"), cnt = $("#mbCount");
+    if(!list) return;
+    if(cnt) cnt.textContent = SB.msgs.length ? SB.msgs.length + "통" : "";
+    if(!SB.msgs.length){
+      list.innerHTML = `<div class="empty">아직 우편함이 비어 있어요.<br />사진과 글을 남겨 주시면 하리가 바로 확인해요 📮</div>`;
+      return;
+    }
+    list.innerHTML = SB.msgs.map(m => {
+      const who = SB_WHO[m.sender] || SB_WHO.user;
+      const imgs = sbImgs(m);
+      const thumbs = imgs.length ? `<div class="mb-thumbs">` + imgs.map((u, i) =>
+        `<button class="mb-thumb" data-img="${escapeHTML(u)}" aria-label="사진 크게 보기"><img src="${escapeHTML(u)}" alt="첨부 사진 ${i + 1}" loading="lazy" /></button>`
+      ).join("") + `</div>` : "";
+      return `<div class="mb-item" data-id="${escapeHTML(String(m.id))}">
+        <div class="mb-item-h"><span class="mb-who ${escapeHTML(m.sender || "user")}">${who.em} ${who.name}</span><span class="mb-when">${escapeHTML(mbTime(m.created_at))}</span></div>
+        ${m.title ? `<h5>${escapeHTML(m.title)}</h5>` : ""}
+        ${m.body ? `<p>${escapeHTML(m.body)}</p>` : ""}
+        ${thumbs}
+        <div class="mb-acts">
+          ${m.body ? `<button class="mb-act" data-copy="${escapeHTML(String(m.id))}">📋 복사</button>` : ""}
+          <button class="mb-act del" data-del="${escapeHTML(String(m.id))}">🗑 삭제</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  function setMbState(kind, text){
+    const el = $("#mbState");
+    if(!el) return;
+    el.classList.remove("ok", "bad");
+    if(kind === "ok") el.classList.add("ok");
+    if(kind === "err") el.classList.add("bad");
+    el.innerHTML = `<span class="dot"></span><span>${escapeHTML(text)}</span>`;
+  }
+  function syncMailbox(){
+    const on = sbOn(), has = sbHasKey();
+    const setup = $("#mbSetup"), main = $("#mbMain");
+    if(setup) setup.hidden = on;
+    if(main) main.hidden = !on;
+    const btn = $("#mbOpen");
+    if(btn) btn.classList.toggle("on", on);
+    const entry = $("#mbEntry");
+    if(entry) entry.classList.toggle("on", on);
+    const es = $("#mbEntryState");
+    if(es) es.textContent = on ? ("연결됨 · " + sbHost()) : (has ? "연결 확인 필요" : "연결 전");
+    const inpU = $("#mbUrl"), inpK = $("#mbKey");
+    if(inpU) inpU.placeholder = SB.url ? SB.url : "https://xxxx.supabase.co";
+    if(inpK) inpK.placeholder = SB.key ? ("저장된 키 " + sbMask(SB.key) + " · 바꾸려면 새 키") : "eyJ... (anon public)";
+    const dis = $("#mbDisconnect");
+    if(dis) dis.disabled = !has;
+    if(on && !SB.err) setMbState("ok", "우편함 연결됨 · " + sbHost() + (SB.msgs.length ? " · 최근 " + SB.msgs.length + "통" : ""));
+    else if(SB.err) setMbState("err", SB.err);
+    else if(has) setMbState("", "주소·키는 저장돼 있어요. ‘저장 및 테스트’로 확인해 주세요 · " + sbHost());
+    else setMbState("", "아직 연결 전이에요. Supabase 주소와 anon 키를 넣고 ‘저장 및 테스트’를 눌러 주세요.");
+  }
+  function renderFiles(){
+    const el = $("#mbFiles");
+    if(!el) return;
+    if(!SB.files.length){ el.textContent = "사진 없음 · 여러 장 가능"; el.classList.remove("on"); return; }
+    const names = SB.files.slice(0, 2).map(f => f.name || "사진").join(", ");
+    el.textContent = "사진 " + SB.files.length + "장 · " + names + (SB.files.length > 2 ? " 외" : "");
+    el.classList.add("on");
+  }
+  function sbSetFiles(list){
+    const picked = Array.prototype.slice.call(list || []).filter(f => f && /^image\//i.test(f.type || ""));
+    if(!picked.length){ toast("사진 파일만 올릴 수 있어요"); return; }
+    SB.files = picked.slice(0, 8);
+    renderFiles();
+    if(picked.length > 8) toast("사진은 한 번에 8장까지 올릴 수 있어요");
+  }
+  function sbClearFiles(){
+    SB.files = [];
+    const el = $("#mbFile");
+    if(el){ try{ el.value = ""; }catch(e){} }
+    renderFiles();
+  }
+
+  const mbBg = $("#mbBg"), mbModal = $("#mbModal"), mbView = $("#mbView");
+  function openMailbox(){
+    if(!mbBg || !mbModal) return;
+    SB.err = "";
+    syncMailbox(); renderMailbox(); renderFiles();
+    mbModal.removeAttribute("inert"); mbModal.setAttribute("aria-hidden", "false");
+    mbBg.classList.add("on"); mbModal.classList.add("on");
+    document.body.classList.add("sheet-open");
+    mbModal.scrollTop = 0;
+    if(sbOn()) sbLoad({ silent:true }).then(sbMarkSeen);
+  }
+  function closeMailbox(){
+    if(!mbModal) return;
+    mbModal.setAttribute("inert", ""); mbModal.setAttribute("aria-hidden", "true");
+    if(mbBg) mbBg.classList.remove("on");
+    mbModal.classList.remove("on");
+    document.body.classList.remove("sheet-open");
+    if(sbOn()) sbMarkSeen();
+  }
+  function openSbView(url){
+    if(!mbView) return;
+    const img = $("#mbViewImg"), dl = $("#mbViewDl"), op = $("#mbViewOpen");
+    if(img) img.src = url;
+    let name = "photo.jpg";
+    try{ name = decodeURIComponent(String(url).split("?")[0].split("/").pop() || "photo.jpg"); }catch(e){}
+    if(dl){
+      dl.href = url + (url.indexOf("?") < 0 ? "?" : "&") + "download=" + encodeURIComponent(name);
+      dl.setAttribute("download", name);
+    }
+    if(op) op.href = url;
+    mbView.classList.add("on"); mbView.setAttribute("aria-hidden", "false");
+  }
+  function closeSbView(){
+    if(!mbView) return;
+    mbView.classList.remove("on"); mbView.setAttribute("aria-hidden", "true");
+    const img = $("#mbViewImg"); if(img) img.src = "";
+  }
+
+  /* ---------- 연결 ---------- */
+  const SB_SQL = [
+    "create table if not exists mailbox_messages (",
+    "  id bigint generated always as identity primary key,",
+    "  sender text not null default 'user',",
+    "  title text default '',",
+    "  body text not null default '',",
+    "  image_url text,",
+    "  created_at timestamptz default now()",
+    ");",
+    "alter table mailbox_messages enable row level security;",
+    "create policy \"allow_all_mailbox\" on mailbox_messages for all using (true) with check (true);",
+    "insert into storage.buckets (id, name, public) values ('hari-mailbox', 'hari-mailbox', true) on conflict (id) do nothing;",
+    "create policy \"allow_all_storage\" on storage.objects for all using (bucket_id = 'hari-mailbox') with check (bucket_id = 'hari-mailbox');"
+  ].join("\n");
+
+  if($("#mbOpen")) $("#mbOpen").addEventListener("click", openMailbox);
+  if($("#mbOpen2")) $("#mbOpen2").addEventListener("click", openMailbox);
+  if(mbBg) mbBg.addEventListener("click", closeMailbox);
+  if($("#mbClose")) $("#mbClose").addEventListener("click", closeMailbox);
+  if($("#mbViewClose")) $("#mbViewClose").addEventListener("click", closeSbView);
+  if(mbView) mbView.addEventListener("click", e => { if(e.target === mbView) closeSbView(); });
+  if($("#mbViewOpen")) $("#mbViewOpen").addEventListener("click", () => setTimeout(closeSbView, 400));
+  document.addEventListener("keydown", e => {
+    if(e.key !== "Escape") return;
+    if(mbView && mbView.classList.contains("on")){ closeSbView(); return; }
+    if(mbModal && mbModal.classList.contains("on")) closeMailbox();
+  });
+  if($("#mbUrl")) $("#mbUrl").addEventListener("input", () => $("#mbUrl").classList.remove("bad"));
+  if($("#mbKey")) $("#mbKey").addEventListener("input", () => $("#mbKey").classList.remove("bad"));
+  if($("#mbSave")) $("#mbSave").addEventListener("click", async () => {
+    const uEl = $("#mbUrl"), kEl = $("#mbKey"), b = $("#mbSave");
+    const url = (uEl.value.trim() || SB.url).replace(/\/+$/, "");
+    const key = kEl.value.trim() || SB.key;
+    if(!url){ uEl.classList.add("bad"); toast("Supabase 프로젝트 URL을 넣어 주세요"); return; }
+    if(!/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(url)){ uEl.classList.add("bad"); toast("주소는 https://xxxx.supabase.co 형태예요"); return; }
+    if(!key){ kEl.classList.add("bad"); toast("anon public 키를 넣어 주세요"); return; }
+    if(/\s/.test(key)){ kEl.classList.add("bad"); toast("키에 띄어쓰기가 섞였어요. 다시 복사해 주세요"); return; }
+    if(key.length < 30){ kEl.classList.add("bad"); toast("키가 너무 짧아요. anon public 키 전체를 복사해 주세요"); return; }
+    uEl.classList.remove("bad"); kEl.classList.remove("bad");
+    b.disabled = true; b.textContent = "테스트 중…";
+    setMbState("", "연결을 확인하고 있어요…");
+    try{
+      await sbTest(url, key);
+      SB.url = url; SB.key = key; SB.ok = true; SB.err = ""; sbPersist();
+      const bucket = await sbCheckBucket(sbBase(), SB.key);
+      const note = bucket === "missing" ? " · 사진 저장소는 아직 없어요(세팅 SQL 실행 필요)" : "";
+      uEl.value = ""; kEl.value = "";
+      syncMailbox();
+      setMbState("ok", "우편함 연결 완료 · " + sbHost() + note);
+      toast("우편함 연결 완료 📮" + (bucket === "missing" ? " (사진 저장소 확인 필요)" : ""));
+      await sbLoad({ silent:true });
+      sbMarkSeen();
+    }catch(e){
+      SB.ok = false; SB.err = sbErrText(e); sbPersist(); syncMailbox();
+      setMbState("err", SB.err);
+      if(e && (e.status === 401 || e.status === 404)) kEl.classList.add("bad");
+      toast("연결 테스트 실패 — 위 안내를 확인해 주세요");
+    }finally{
+      b.disabled = false; b.textContent = "저장 및 테스트";
+    }
+  });
+  if($("#mbDisconnect")) $("#mbDisconnect").addEventListener("click", () => {
+    if(!sbHasKey()){ toast("연결된 우편함이 없어요"); return; }
+    SB.url = ""; SB.key = ""; SB.ok = false; SB.err = ""; SB.msgs = []; sbPersist();
+    const u = $("#mbUrl"), k = $("#mbKey");
+    if(u) u.value = ""; if(k) k.value = "";
+    renderMailbox(); syncMailbox(); setMbBadge(0);
+    toast("우편함 연결을 해제했어요 · 이 기기에서만 지워져요");
+  });
+  if($("#mbSqlCopy")) $("#mbSqlCopy").addEventListener("click", () => sbCopyText(SB_SQL));
+  if($("#mbRefresh")) $("#mbRefresh").addEventListener("click", () => {
+    if(!sbOn()){ toast("먼저 우편함을 연결해 주세요"); return; }
+    sbLoad().then(() => toast("우편함을 새로고침했어요"));
+  });
+  if($("#mbSend")) $("#mbSend").addEventListener("click", sbSend);
+  if($("#mbTo")) $("#mbTo").addEventListener("click", e => {
+    const b = e.target.closest("[data-sender]");
+    if(!b) return;
+    SB.sender = b.getAttribute("data-sender") || "user";
+    $$("#mbTo .mb-chip").forEach(x => x.classList.toggle("on", x === b));
+  });
+  if($("#mbFile")) $("#mbFile").addEventListener("change", e => sbSetFiles(e.target.files));
+  const mbCompose = $("#mbCompose");
+  if(mbCompose){
+    ["dragenter", "dragover"].forEach(ev => mbCompose.addEventListener(ev, e => { e.preventDefault(); mbCompose.classList.add("over"); }));
+    ["dragleave", "dragend"].forEach(ev => mbCompose.addEventListener(ev, () => mbCompose.classList.remove("over")));
+    mbCompose.addEventListener("drop", e => {
+      e.preventDefault(); mbCompose.classList.remove("over");
+      const dt = e.dataTransfer;
+      if(dt && dt.files && dt.files.length) sbSetFiles(dt.files);
+    });
+  }
+  if($("#mbList")) $("#mbList").addEventListener("click", e => {
+    const del = e.target.closest("[data-del]");
+    if(del){ sbDelete(del.getAttribute("data-del")); return; }
+    const cp = e.target.closest("[data-copy]");
+    if(cp){
+      const id = cp.getAttribute("data-copy");
+      const m = SB.msgs.filter(x => String(x.id) === String(id))[0];
+      if(m) sbCopyText(m.body || "");
+      return;
+    }
+    const th = e.target.closest("[data-img]");
+    if(th) openSbView(th.getAttribute("data-img"));
+  });
+  document.addEventListener("visibilitychange", () => { if(!document.hidden && sbOn()) sbBadgeRefresh(); });
+
   /* ================= 시작 ================= */
   setMotion(store.get(K.motion, true), true);
   syncChatty();
   syncGem();
   renderChat(); renderTasks(); renderNotes();
+  syncMailbox(); renderMailbox(); renderFiles(); setTimeout(sbBadgeRefresh, 1200);
   (function stampStatAt(){
     const d = new Date();
     const el = $("#statAt"); if(!el) return;

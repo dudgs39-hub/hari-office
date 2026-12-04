@@ -52,6 +52,15 @@
 - 연결 후 수다모드 ON에서 메시지를 보내면 최근 대화 6건을 문맥으로 Gemini가 답하고, `💎 제미나이` 버블(아바타·`AI 동료` 배지)로 도착
 - 연결이 없거나 `연결 해제`를 누르면 기존 데모 자동 답글이 그대로 동작, 비서현황 카드의 제미나이 상태와 `가동 파트` 숫자(5↔6)도 함께 바뀝니다
 
+#### 📮 공용 우편함 (선택 · 글 + 사진)
+- 헤더 `📮` 버튼이나 작업실 상단 ‘공용 우편함’ 카드를 누르면 같은 바텀시트가 열립니다. 새 글 수는 헤더 버튼에 숫자 배지로 표시됩니다
+- Supabase 무료 프로젝트를 만든 뒤 모달의 `📋 세팅 SQL 복사`로 나온 SQL을 SQL Editor에서 한 번 실행하고, `Project URL`과 `anon public key`를 넣고 `저장 및 테스트`를 누르면 연결됩니다
+- 주소·키는 이 브라우저 `localStorage`(`hari-office-sb-url`·`hari-office-sb-key`)에만 저장되고 공개 페이지 코드에는 들어가지 않습니다
+- 글: 제목·본문·사진(최대 8장)을 `mailbox_messages` 표에 저장하고 최근 30통을 보여 줍니다. 카드마다 `📋 복사`(본문 원클릭 복사 — 블로그 붙여넣기용)와 `🗑 삭제`
+- 사진: `POST /storage/v1/object/hari-mailbox/{시각}_{파일명}` 으로 `hari-mailbox` 공개 버킷에 올리고 public URL을 `image_url`에 줄바꿈으로 이어 붙입니다. 썸네일을 누르면 원본 크게 보기 + `⬇ 다운로드`·`↗ 새 탭`
+- 외부 라이브러리 없이 `fetch`로 REST(`/rest/v1/mailbox_messages`)와 Storage REST만 부릅니다. 연결 전에는 안내 화면만 보이고 다른 기능은 그대로 동작합니다
+- `저장 및 테스트`는 `GET /rest/v1/mailbox_messages?select=id&limit=1`로 확인하고, 표가 없으면(404·`PGRST205`) SQL 실행을, 키가 틀리면(401) anon 키 재확인을 안내합니다
+
 ### 3) 📋 작업실
 - 12/01 기준 8건(완료 4 · 대기 3 · 진행 중 1) 체크박스 토글 → 진행률 바·카운트 즉시 반영, 필터 `전체 / 완료 / 대기`
 
@@ -91,6 +100,7 @@ hari-office/
 | 작업실 목록 | `TASKS` 배열 |
 | 기본 메모 | `DEFAULT_NOTES` |
 | 제미나이 모델 후보·시스템 지시문 | `GEM` 객체 (`defaults`, `maxTry`, `sys`) · 자동 탐색·정렬은 `gemDiscoverModels()` / `gemSortModels()` |
+| 공용 우편함 (표·버킷 이름) | `SB` 객체(`table`·`bucket`) · 세팅 SQL은 `SB_SQL` · 동작은 `sbLoad/sbSend/sbUpload/sbDelete` |
 | 색감 | `:root` 변수(`--bg`, `--wood`, `--ink` …) |
 
 ## 개인정보 처리
